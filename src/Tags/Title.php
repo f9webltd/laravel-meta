@@ -18,7 +18,7 @@ class Title implements Tag
     /**
      * {@inheritdoc}
      */
-    public function render(string $key, $value = null, Collection $tags = null): HtmlString
+    public function render(string $key, $value = null, ?Collection $tags = null): HtmlString
     {
         $config = config('f9web-laravel-meta');
 
