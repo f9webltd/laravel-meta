@@ -18,7 +18,7 @@ class Canonical implements Tag
     /**
      * {@inheritdoc}
      */
-    public function render(string $key, $value = null, Collection $tags = null): HtmlString
+    public function render(string $key, $value = null, ?Collection $tags = null): HtmlString
     {
         $url = $value ?? URL::current();
 

@@ -15,5 +15,5 @@ interface Tag
      * @param  \Illuminate\Support\Collection|null  $tags
      * @return HtmlString
      */
-    public function render(string $key, $value = null, Collection $tags = null): HtmlString;
+    public function render(string $key, $value = null, ?Collection $tags = null): HtmlString;
 }
