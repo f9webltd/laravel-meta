@@ -54,6 +54,12 @@ jobs:
           extensions: curl, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, iconv
           coverage: none
 
+      # Laravel 11 is end-of-life: every release has open security advisories,
+      # so Composer refuses to install it. Only affects this CI job.
+      - name: Allow installing Laravel 11 despite advisories
+        if: matrix.laravel == '^11.0'
+        run: composer config policy.advisories.block false
+
       - name: Install dependencies
         run: |
           composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "symfony/console:>=4.3.4" "mockery/mockery:^1.3.2" --no-interaction --no-update
