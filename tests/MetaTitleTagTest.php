@@ -97,15 +97,17 @@ class MetaTitleTagTest extends TestCase
 
     public function test_it_renders_the_expected_title_when_hyphens_are_present()
     {
-        // given the title is not set and a default exists
         $this->app['config']->set(
             [
-                'f9web-laravel-meta.fallback-meta-title' => 'App Name',
+                'f9web-laravel-meta.fallback-meta-title' => 'App-Name',
                 'f9web-laravel-meta.meta-title-append'   => null,
             ]
         );
 
-        // the full title should be present
-        $this->assertRenders('<title>App Name</title>');
+        $this->assertRenders('<title>App-Name</title>');
+
+        $this->service->set('title', 'User-Reports');
+
+        $this->assertRenders('<title>User-Reports</title>');
     }
 }

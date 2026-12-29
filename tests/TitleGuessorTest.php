@@ -100,6 +100,8 @@ class TitleGuessorTest extends TestCase
             ['Users - 999', '/users/999'],
             ['Users - 999', '/users/999'],
             ['Users', '/users'],
+            ['User Reports', '/user-reports'],
+            ['User Reports - Monthly Summary', '/user-reports/monthly-summary'],
             ['Products - Software - Computing - Algorithms', '/products/software/computing/algorithms'],
             ['', '/www.baidu.com:443'],
             ['', '/ios.prod.ftl.netflix.com:443'],
@@ -137,6 +139,8 @@ class TitleGuessorTest extends TestCase
             ['Users', 'users.index'],
             ['Products - Show', 'products.show'],
             ['Products - Categories - Show', 'products.categories.show'],
+            ['User Reports', 'user-reports.index'],
+            ['User Reports - Monthly Summary', 'user-reports.monthly-summary'],
         ];
     }
 }
