@@ -35,9 +35,10 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ matrix.os }}-php-${{ matrix.php }}-${{ hashFiles('**/composer.lock') }}
+          key: composer-${{ runner.os }}-php-${{ matrix.php }}-laravel-${{ matrix.laravel }}-${{ matrix.dependency-version }}-${{ hashFiles('**/composer.lock', '**/composer.json') }}
           restore-keys: |
-            ${{ runner.os }}-composer-
+            composer-${{ runner.os }}-php-${{ matrix.php }}-laravel-${{ matrix.laravel }}-${{ matrix.dependency-version }}-
+            composer-${{ runner.os }}-php-${{ matrix.php }}-
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
