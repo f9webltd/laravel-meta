@@ -4,6 +4,7 @@ namespace F9Web\Meta;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\Compilers\BladeCompiler;
 
 use function config;
 use function sprintf;
@@ -18,9 +19,7 @@ class MetaServiceProvider extends ServiceProvider
             ],
             'config'
         );
-
-        $this->mergeConfigFrom(__DIR__ . '/../config/f9web-laravel-meta.php', 'f9web-laravel-meta');
-
+        
         $this->registerBladeDirectives();
 
         $this->registerMacros();
@@ -28,6 +27,8 @@ class MetaServiceProvider extends ServiceProvider
 
     public function register()
     {
+        $this->mergeConfigFrom(__DIR__ . '/../config/f9web-laravel-meta.php', 'f9web-laravel-meta');
+
         $this->app->singleton(Meta::class);
 
         $this->app->alias(Meta::class, 'meta');
@@ -61,5 +62,16 @@ class MetaServiceProvider extends ServiceProvider
                 return sprintf('<?php echo meta()->render(%s); ?>', $expression);
             }
         );
+        
+    }
+
+    private function registerBladeDirectives(): void
+    {
+        Blade::resolved(static function (BladeCompiler $blade): void {
+            $blade->directive(
+                'meta',
+                static fn ($expression) => sprintf('<?php echo meta()->render(%s); ?>', $expression)
+            );
+        });
     }
 }
