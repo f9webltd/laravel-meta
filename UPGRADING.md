@@ -1,5 +1,12 @@
 # Upgrading
 
+## From 4.x to 5.x
+
+- Run the following command to fetch the latest package version: `composer require f9webltd/laravel-meta:^5.0`
+- The package now requires PHP `^8.2` and Laravel `^12.0` or `^13.0`. Laravel 11 support dropped as per [Laravel's official support policy](https://laravel.com/docs/master/releases#support-policy)
+- Behaviour change. The title guesser previously rendered `user-reports` as `User-reports`. It now turns hyphens into spaces before capitalising words in both URI segments and named routes. For example, `/user-reports/monthly-summary` becomes `User Reports - Monthly Summary`, and `user-reports.index` becomes `User Reports`
+- No further changes are required, the API remains the same
+ 
 ## From 3.x to 4.x
 
 - Run the following command to fetch the latest package version: `composer require f9webltd/laravel-meta:^4.0`
