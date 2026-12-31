@@ -445,7 +445,9 @@ To allow for fluent method calls ensure the macro returns an instance of the cla
 
 The package ensures a meta tag is always present. Omitting a title will force the package to guess one based upon the current named route or uri.
 
-The set the preferred method, edit the `f9web-laravel-meta.title-guessor.method` configuration value. 
+To set the preferred method, edit the `f9web-laravel-meta.title-guessor.method` configuration value.
+
+Both methods treat hyphens within a segment as spaces. For example, the URI `/user-reports` and the named route `user-reports.index` both yield "User Reports".
 
 ##### `uri` method sample
 

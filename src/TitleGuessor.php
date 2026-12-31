@@ -57,7 +57,7 @@ class TitleGuessor
     {
         $routeName = str_replace('.index', '', $this->route ?? '');
 
-        return ucwords(str_replace('.', ' - ', $routeName));
+        return ucwords(str_replace(['-', '.'], [' ', ' - '], $routeName));
     }
 
     /**
@@ -67,7 +67,7 @@ class TitleGuessor
     {
         return $this->getUriSegments()->map(
             function ($segment) {
-                return ucwords($segment);
+                return ucwords(str_replace('-', ' ', $segment));
             }
         )->implode(' - ');
     }
