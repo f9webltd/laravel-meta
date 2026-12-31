@@ -56,17 +56,6 @@ class MetaServiceProvider extends ServiceProvider
 
     private function registerBladeDirectives(): void
     {
-        Blade::directive(
-            'meta',
-            function ($expression) {
-                return sprintf('<?php echo meta()->render(%s); ?>', $expression);
-            }
-        );
-        
-    }
-
-    private function registerBladeDirectives(): void
-    {
         Blade::resolved(static function (BladeCompiler $blade): void {
             $blade->directive(
                 'meta',
