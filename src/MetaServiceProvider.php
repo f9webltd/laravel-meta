@@ -11,26 +11,20 @@ use function sprintf;
 
 class MetaServiceProvider extends ServiceProvider
 {
-    public function boot()
+    public function boot(): void
     {
-        $this->publishes(
-            [
-                __DIR__ . '/../config/f9web-laravel-meta.php' => config_path('f9web-laravel-meta.php'),
-            ],
-            'config'
-        );
-        
-        $this->registerBladeDirectives();
+        $this->publishes([
+            __DIR__ . '/../config/f9web-laravel-meta.php' => config_path('f9web-laravel-meta.php'),
+        ], 'config');
 
+        $this->registerBladeDirectives();
         $this->registerMacros();
     }
 
-    public function register()
+    public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/f9web-laravel-meta.php', 'f9web-laravel-meta');
-
         $this->app->singleton(Meta::class);
-
         $this->app->alias(Meta::class, 'meta');
     }
 
