@@ -32,7 +32,7 @@ Easily render meta tags within your Laravel application, using a fluent API
 
 For legacy support use package version [`^3.0.0`](https://github.com/f9webltd/laravel-meta/tree/3.0.0)
 
-See [UPGRADING](UPGRADING.md) for details on breaking changes.
+See [UPGRADING](UPGRADING.md) for details on breaking changes. Please note this package follows the [official Laravel support policy](https://laravel.com/docs/master/releases#support-policy), where EOL versions of Laravel are not supported here.
 
 ## Installation
 
